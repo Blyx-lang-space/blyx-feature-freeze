@@ -1,0 +1,35 @@
+use std::cli;
+use vendor::feature_freeze::feature_freeze;
+
+fn main() {
+    let mut state = feature_freeze_start();
+    state = feature_freeze_step(state, "schema", 7.0);
+    println!(feature_freeze_command(state));
+    state = feature_freeze_step(state, "fit", 7.0);
+    println!(feature_freeze_command(state));
+    state = feature_freeze_step(state, "serve", 8.0);
+    println!(feature_freeze_command(state));
+    state = feature_freeze_step(state, "mapped", 7.0);
+    println!(feature_freeze_command(state));
+    println!(len(feature_freeze_step([], "bad", 0.0)));
+    println!(feature_freeze_command(feature_freeze_step(feature_freeze_start(), "unrecognized", 0.0)));
+    println!(len(feature_freeze_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "schema");
+    events = args_push(events, "fit");
+    events = args_push(events, "serve");
+    events = args_push(events, "mapped");
+    println!(feature_freeze_command(feature_freeze_replay(events, [7, 7, 8, 7])));
+    let branch_0 = feature_freeze_step([0, 0, 0], "schema", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && feature_freeze_command(branch_0) == "freeze_columns");
+    let branch_1 = feature_freeze_step([1, 0, 0], "fit", 0.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && feature_freeze_command(branch_1) == "persist_model");
+    let branch_2 = feature_freeze_step([2, 0, 0], "serve", 0.0);
+    println!(at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && feature_freeze_command(branch_2) == "load_model");
+    let branch_3 = feature_freeze_step([2, 0, 0], "serve", 1.0);
+    println!(at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && feature_freeze_command(branch_3) == "request_mapping");
+    let branch_4 = feature_freeze_step([4, 0, 0], "mapped", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && feature_freeze_command(branch_4) == "load_model");
+    let branch_5 = feature_freeze_step([3, 0, 0], "changed", 1.0);
+    println!(at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && feature_freeze_command(branch_5) == "request_mapping");
+}

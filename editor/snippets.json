@@ -1,0 +1,27 @@
+{
+  "feature_freeze_start": {
+    "prefix": "feature_freeze_start",
+    "body": "feature_freeze_start()",
+    "description": "Feature Freeze \u00b7 Bind a model fit to one feature schema and request re-encoding when a serving schema differs."
+  },
+  "feature_freeze_step": {
+    "prefix": "feature_freeze_step",
+    "body": "feature_freeze_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Feature Freeze \u00b7 Bind a model fit to one feature schema and request re-encoding when a serving schema differs."
+  },
+  "feature_freeze_command": {
+    "prefix": "feature_freeze_command",
+    "body": "feature_freeze_command(${1:snapshot})",
+    "description": "Feature Freeze \u00b7 Bind a model fit to one feature schema and request re-encoding when a serving schema differs."
+  },
+  "feature_freeze_replay": {
+    "prefix": "feature_freeze_replay",
+    "body": "feature_freeze_replay(${1:events}, ${2:values})",
+    "description": "Feature Freeze \u00b7 Bind a model fit to one feature schema and request re-encoding when a serving schema differs."
+  },
+  "Import feature_freeze": {
+    "prefix": "use_feature_freeze",
+    "body": "use vendor::feature_freeze::feature_freeze;",
+    "description": "Import the installed Feature Freeze module"
+  }
+}
