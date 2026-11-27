@@ -2,7 +2,7 @@
   "name": "blyx-feature-freeze",
   "displayName": "Feature Freeze for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Bind a model fit to one feature schema and request re-encoding when a serving schema differs.",
   "license": "MIT",
   "engines": {
