@@ -1,0 +1,56 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use feature_freeze;
+
+pub fn feature_freeze_verify_install() -> i64 {
+    let mut state = feature_freeze_start();
+    state = feature_freeze_step(state, "schema", 7.0);
+    if (feature_freeze_command(state)) != "freeze_columns" { return 1; }
+    state = feature_freeze_step(state, "fit", 7.0);
+    if (feature_freeze_command(state)) != "persist_model" { return 2; }
+    state = feature_freeze_step(state, "serve", 8.0);
+    if (feature_freeze_command(state)) != "request_mapping" { return 3; }
+    state = feature_freeze_step(state, "mapped", 7.0);
+    if (feature_freeze_command(state)) != "load_model" { return 4; }
+    if (len(feature_freeze_step([], "bad", 0.0))) != 0 { return 5; }
+    if (feature_freeze_command(feature_freeze_step(feature_freeze_start(), "unrecognized", 0.0))) != "reject" { return 6; }
+    if (len(feature_freeze_replay(args_new(), [1]))) != 0 { return 7; }
+    let mut events = args_new();
+    events = args_push(events, "schema");
+    events = args_push(events, "fit");
+    events = args_push(events, "serve");
+    events = args_push(events, "mapped");
+    if (feature_freeze_command(feature_freeze_replay(events, [7, 7, 8, 7]))) != "load_model" { return 8; }
+    let branch_0 = feature_freeze_step([0, 0, 0], "schema", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && feature_freeze_command(branch_0) == "freeze_columns") != true { return 9; }
+    let branch_1 = feature_freeze_step([1, 0, 0], "fit", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && feature_freeze_command(branch_1) == "persist_model") != true { return 10; }
+    let branch_2 = feature_freeze_step([2, 0, 0], "serve", 0.0);
+    if (at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && feature_freeze_command(branch_2) == "load_model") != true { return 11; }
+    let branch_3 = feature_freeze_step([2, 0, 0], "serve", 1.0);
+    if (at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && feature_freeze_command(branch_3) == "request_mapping") != true { return 12; }
+    let branch_4 = feature_freeze_step([4, 0, 0], "mapped", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && feature_freeze_command(branch_4) == "load_model") != true { return 13; }
+    let branch_5 = feature_freeze_step([3, 0, 0], "changed", 1.0);
+    if (at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && feature_freeze_command(branch_5) == "request_mapping") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn feature_freeze_check_name(code: i64) -> str {
+    if code == 1 { return "schema 7.0: freeze_columns"; }
+    if code == 2 { return "fit 7.0: persist_model"; }
+    if code == 3 { return "serve 8.0: request_mapping"; }
+    if code == 4 { return "mapped 7.0: load_model"; }
+    if code == 5 { return "len(feature_freeze_step([], \"bad\", 0.0))"; }
+    if code == 6 { return "feature_freeze_command(feature_freeze_step(feature_freeze_start(), \"unrecognized\", 0.0))"; }
+    if code == 7 { return "len(feature_freeze_replay(args_new(), [1]))"; }
+    if code == 8 { return "feature_freeze_command(feature_freeze_replay(events, [7, 7, 8, 7]))"; }
+    if code == 9 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && feature_freeze_command(branch_0) == \"freeze_columns\""; }
+    if code == 10 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && feature_freeze_command(branch_1) == \"persist_model\""; }
+    if code == 11 { return "at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && feature_freeze_command(branch_2) == \"load_model\""; }
+    if code == 12 { return "at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && feature_freeze_command(branch_3) == \"request_mapping\""; }
+    if code == 13 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && feature_freeze_command(branch_4) == \"load_model\""; }
+    if code == 14 { return "at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && feature_freeze_command(branch_5) == \"request_mapping\""; }
+    ""
+}
