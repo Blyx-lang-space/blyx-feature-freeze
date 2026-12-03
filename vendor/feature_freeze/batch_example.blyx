@@ -1,0 +1,13 @@
+use std::cli;
+use feature_freeze;
+use batch;
+
+fn main() {
+    let first = feature_freeze_replay_chunk(feature_freeze_start(), args_push(args_push(args_new(), "schema"), "unrecognized"), [7.0, 0]);
+    let checkpoint = feature_freeze_resume(first);
+    let tail = feature_freeze_replay_chunk(checkpoint, args_push(args_push(args_push(args_new(), "fit"), "serve"), "mapped"), [7.0, 8.0, 7.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(feature_freeze_command(checkpoint));
+    println!(feature_freeze_command(feature_freeze_resume(tail)));
+}
